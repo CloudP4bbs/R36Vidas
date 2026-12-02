@@ -1,0 +1,14 @@
+99Vidas.sh
+99vidas/99vidas.ini
+99vidas/README.md
+99vidas/gamedata/PUT_GAME_FILES_HERE.txt
+99vidas/gameinfo.xml
+99vidas/port.env
+99vidas/port.json
+99vidas/setup.txt
+99vidas/setup/patchscript
+99vidas/setup/setup.env
+README.md
+package.sh
+port.build.json
+testing_thread.txt

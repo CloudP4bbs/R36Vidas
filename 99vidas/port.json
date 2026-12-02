@@ -1,0 +1,34 @@
+{
+    "version": 4,
+    "name": "99vidas.zip",
+    "items": [
+        "99Vidas.sh",
+        "99vidas"
+    ],
+    "items_opt": [],
+    "attr": {
+        "title": "99Vidas",
+        "porter": [
+            "paulor"
+        ],
+        "desc": "A classic arcade beat 'em up inspired by 80s and 90s retro games and pop culture, featuring 11 playable characters, co-op and versus modes.",
+        "desc_md": null,
+        "inst": "Copy the Android build of 99Vidas (v1.0.6, Unity 2021.3.11f1: .xapk, or .apk + .obb) into ports/99vidas/gamedata/ and launch from Ports.",
+        "inst_md": null,
+        "genres": [
+            "action",
+            "arcade"
+        ],
+        "image": null,
+        "rtr": false,
+        "exp": false,
+        "runtime": [],
+        "store": [],
+        "availability": "full",
+        "reqs": [],
+        "arch": [
+            "aarch64"
+        ],
+        "min_glibc": ""
+    }
+}

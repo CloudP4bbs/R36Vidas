@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./99Vidas.sh</path>
+    <name>99Vidas</name>
+    <desc>99Vidas is a brawler set in a contemporary world, yet it pays tribute to both the classic and the new in the gaming industry.</desc>
+    <releasedate>20161222T000000</releasedate>
+    <developer>QUByte Interactive</developer>
+    <publisher>QUByte Interactive</publisher>
+    <genre>Beat 'em up</genre>
+    <image>./99vidas/screenshot.png</image>
+  </game>
+</gameList>

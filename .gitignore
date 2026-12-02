@@ -1,0 +1,25 @@
+# release vai versionado de propósito (out/99vidas.zip não tem arquivo do jogo)
+obj/
+bin/
+__pycache__/
+*.pyc
+# nunca versionar arquivos do jogo, o player do Unity, logs ou capturas do rig
+*.apk
+*.xapk
+*.apks
+*.aab
+*.obb
+*.so
+*.dll
+*.assets
+*.resS
+*.resource
+*.bnk
+*_Data/
+*.app/
+*.log
+*.ppm
+shots/
+.DS_Store
+._*
+.secrets/
