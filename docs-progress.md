@@ -279,6 +279,13 @@ Testado no rig com `UA_POINTER=touch` ativo, pressionando só o pad:
 
 ## 9. Armadilhas já pagas (para não repetir)
 
+- **Publicação (0.0.1):** repo privado `CloudP4bbs/R36Vidas` (`https://github.com/CloudP4bbs/R36Vidas`,
+  branch `main`, tag `v0.0.1`), só casco + `out/99vidas.zip`; nenhum arquivo do jogo. O token
+  fine-grained em `~/.secrets` **não** cria repo (`403 Resource not accessible by personal access
+  token`): o caminho que funciona é `gh auth login --web` (device flow, precisa de PTY e de alguém
+  digitando o código em github.com/login/device). Ao montar o repo, lembrar do launcher `99Vidas.sh`
+  (nome com maiúscula, gerado pelo `pmu port new`) — ele não está em `.port_files` como origem.
+
 - `port package` reconstrói o `pmu` aarch64 no Docker: sem as imagens na ordem do §4 ele morre em
   `No such image: ua-rust:latest` (o `ua-rust` tem `FROM ua-port-rehearse`: construir a base primeiro).
 - `REHEARSE_AARCH64_ONLY=1` falha na rota `apk` por definição: `AARCH64_ROUTES = ["mono-arm64",
