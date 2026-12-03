@@ -168,6 +168,25 @@ Sintomas que **não** são bug do port:
 2. `screenshot.png` (4:3, ≥640x480, via `shot.req`) e `cover.png`.
 3. Fechar os 4 avisos de submissão: `[controls]`, `port.store`, `screenshot.png`, `cover.png`.
 
+## 12. Caminhos alternativos (se a rota apk não fechar no hardware)
+
+1. **Teto de fps**: na rota `apk` o padrão é `UA_FRAME_RATE=android`, e player **2021.1+** sem
+   `targetFrameRate` renderiza a **30 fps**. Antes de qualquer mudança de rota, testar
+   `UA_FRAME_RATE=60` (ou `desktop`) — é o ajuste mais barato e pode dobrar o teto.
+2. **Rota A com a build Linux da Steam** (R$ 29,99, plataforma Linux confirmada): o build de PC
+   deste jogo é **Unity 2017.4.8f1, Mono** (`Managed/Assembly-CSharp.dll` presente) — a mesma
+   família do Cuphead, que é o caso mais bem documentado do toolkit (55–60 fps em handheld). Vantagem
+   estrutural: a Steam **continua vendendo**, então o port deixa de depender de um app fora de loja.
+   Build Linux traz shaders OpenGL, sem tradução de D3D11.
+3. **Rota C (Mono → IL2CPP arm64)**: mesmo dado da Steam, código compilado para arm64 no PC do
+   porter (exige o editor 2017.4.8f1). Só se a rota A esbarrar no player ARM64.
+4. **Rota E (box64)**: boota, mas ~metade do fps; num RK3326 provavelmente abaixo de 30. Último recurso.
+5. **Autorização da QUByte**: jogo gratuito nas duas lojas e estúdio brasileiro; um pedido formal pode
+   liberar a distribuição do casco e, no limite, a hospedagem do build Android.
+
+A demo da Steam (app 707840, depot Linux 707843) serve para **testar a conversão de bundles Linux da
+rota A** antes de comprar o jogo inteiro — não serve para a rota apk.
+
 ## 11. Caminhos
 
 ```
