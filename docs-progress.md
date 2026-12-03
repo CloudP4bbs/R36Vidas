@@ -25,6 +25,9 @@ de submissão.
 - `unity_obb_guid` = `aa6c8a15-6aa4-4538-a056-df59fb6ef2d8`, idêntico no APK (`assets/unity_obb_guid`)
   e no OBB — é o que o player usa para achar o dado.
 - Conteúdo do OBB (UnityPy): 35.350 GameObjects, 1096 Texture2D, 5554 meshes.
+- **Formatos de textura** (1096): 851 RGBA32, 99 ETC_RGB4, 63 ETC2_RGBA8, 49 RGB24, 34 Alpha8;
+  maior 1920x1080. Nenhuma **BC/DXT** — não há passo de conversão para ASTC nem o risco de o Unity
+  descompactar tudo em RAM, que é o que derruba aparelho de 1 GB.
 - Cenas do build: `LaunchGameScene, Intro, TitleScreen, OnlineLobby, Tutorial, Splashes,
   CharacterSelect, LevelSelectScreen, LevelTransitionScreen, Level01..Level08`.
 - Input no build mobile: `TouchJoystickInput`, `MobileAnalogic`, `VariableJoystick`, além de
@@ -33,8 +36,18 @@ de submissão.
 
 ## 3. Rota
 
-`pmu port check` no xapk → `[yes] apk`, sem doadores, nada a converter. Precedente: o port do
-Cuphead usa a mesma técnica e roda ~30 fps no R36S.
+`pmu port check` no xapk → `[yes] apk`, sem doadores, nada a converter.
+
+**O Cuphead não é precedente desta rota.** O único port publicado do toolkit é rota **A**
+(`mono-arm64`): dado de um build Mono + o player Android ARM64 da Unity + Mono aarch64 embarcado —
+55–60 fps num RG34XX-SP (H700, Mali-G31, 1 GB). Aqui a rota é **D (apk)**: a receita do Cuphead não
+se aplica, porque ela parte do dado de um build Mono de PC, e o que existe deste jogo é o build
+Android com IL2CPP.
+
+Teto medido do toolkit para esta combinação: **Unity 2021.3 IL2CPP 64-bit na rota D chegou ao
+título** em handheld (as builds de 2020.3 e 2022.3 IL2CPP 64-bit também: título, a 59,6 fps, ou
+30 fps quando o jogo mantém o default Android de 30). No rig nós passamos do título — falta o
+hardware.
 
 ## 4. Ambiente
 

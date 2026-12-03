@@ -28,8 +28,11 @@ Unity **2021.3.11f1**, IL2CPP, arm64-v8a. É essa combinação que o port espera
 
 ## Se você não tem a versão Android
 
-A versão Android foi **removida da Google Play** (a página do app responde "não encontrado"), então
-hoje não existe caminho de compra para ela. O que sobra legalmente é a versão de PC na **Steam**
+A versão Android foi **removida da Google Play** (a página do app responde "não encontrado", com
+snapshot do Internet Archive de 29/07/2025). O jogo era **gratuito** nas duas lojas, e no iOS a
+QUByte ainda distribui de graça (`com.qubyte.mobile.novenovevidas`, mesma identificação) — mas é
+outra build, para outro sistema, e não serve de origem para este port. Ser gratuito não é licença
+de redistribuição: os direitos continuam da QUByte. O que sobra legalmente é a versão de PC na **Steam**
 (R$ 29,99, Windows/Mac/Linux) — mas é outro build e **não alimenta esta rota**. Este port é feito
 para o build Android.
 
