@@ -30,8 +30,8 @@ Unity **2021.3.11f1**, IL2CPP, arm64-v8a. É essa combinação que o port espera
 
 A versão Android foi **removida da Google Play** (a página do app responde "não encontrado"), então
 hoje não existe caminho de compra para ela. O que sobra legalmente é a versão de PC na **Steam**
-(R$ 29,99, Windows/Mac/Linux) — mas é outro build, x86_64, e **não alimenta esta rota**: ela exigiria
-box64 no RK3326, com desempenho pior. Este port é feito para o build Android.
+(R$ 29,99, Windows/Mac/Linux) — mas é outro build e **não alimenta esta rota**. Este port é feito
+para o build Android.
 
 Resumo prático: o port serve hoje a quem já possui o app Android de quando ele estava na loja.
 
