@@ -168,7 +168,7 @@ Sintomas que **não** são bug do port:
 2. `screenshot.png` (4:3, ≥640x480, via `shot.req`) e `cover.png`.
 3. Fechar os 4 avisos de submissão: `[controls]`, `port.store`, `screenshot.png`, `cover.png`.
 
-## 12. Caminhos alternativos (se a rota apk não fechar no hardware)
+## 11. Caminhos alternativos (se a rota apk não fechar no hardware)
 
 1. **Teto de fps**: na rota `apk` o padrão é `UA_FRAME_RATE=android`, e player **2021.1+** sem
    `targetFrameRate` renderiza a **30 fps**. Antes de qualquer mudança de rota, testar
@@ -187,7 +187,7 @@ Sintomas que **não** são bug do port:
 A demo da Steam (app 707840, depot Linux 707843) serve para **testar a conversão de bundles Linux da
 rota A** antes de comprar o jogo inteiro — não serve para a rota apk.
 
-## 11. Caminhos
+## 12. Caminhos
 
 ```
 /mnt/e/99vidas/99vidas-1-0-6.apk        APK base (sem conteúdo)
