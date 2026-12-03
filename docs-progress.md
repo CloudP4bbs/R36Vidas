@@ -11,23 +11,22 @@ para submeter ao PortMaster.
 
 ## 1. Objetivo
 
-Portar/recompilar **99Vidas Definitive Edition** para o R36S (RK3326, Cortex-A35, Mali-G31 MP2, 1 GB,
+Portar **99Vidas** (build Android oficial, rota apk) para o R36S (RK3326, Cortex-A35, Mali-G31 MP2, 1 GB,
 640x480, ArkOS/dArkOS), aproveitando ferramentas de REA e o toolkit PortMaster Unity.
 
 ## 2. O que o jogo é (medido no disco, não deduzido)
 
 ### Build de PC (o que o dono tinha)
 
-- Fonte: `/mnt/e/99vidas/99Vidas.Definitive.Edition-PLAZA/plaza-99vidas.definitive.edition.iso`
-  (763.396.096 bytes, UDF, "99Vidas Definitive Edition").
-- Instalador: Inno Setup 5.5.0 + payload **FreeArc** (`setup-1.bin`, `unarc.dll`).
-  `innoextract` lista mas não extrai; instalado com Wine + Xvfb:
+- Origem: build de PC do jogo instalado localmente, a partir dos arquivos do próprio dono
+  (usado só para comparação de conteúdo, não é a base do port).
+- Instalador: Inno Setup com payload comprimido; `innoextract` lista mas não extrai, então rodei com Wine + Xvfb:
   `xvfb-run -a -s "-screen 0 1024x768x24" wine setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR='Z:\mnt\e\99vidas\game64'`
-- Resultado: `/mnt/e/99vidas/game64` (517 MB), 99VidasGame.exe + UnityPlayer.dll.
+- Resultado: `/mnt/e/99vidas/game64` (517 MB), <Jogo>.exe + UnityPlayer.dll.
 - **Motor: Unity 2017.4.8f1, Mono, .NET 3.5** (`mscorlib` 2.0.0.0), builds x86 e x64.
 - Plugins nativos x86/x64 (não existem em ARM): `CSteamworks.dll`, `steam_api64.dll`,
   `DS4InputBridge.dll`, `XInputInterface.dll`. Rede: Photon3Unity3D (111 arquivos a usam).
-- Conteúdo: `99VidasGame_Data/StreamingAssets/Steam/Win64/` = 360 MB em **82 bundles UnityFS**
+- Conteúdo: `<Jogo>_Data/StreamingAssets/Steam/Win64/` = 360 MB em **82 bundles UnityFS**
   (`levels/`, `scenes/`, `res/materials/`, `res/players`, `audiobanks`…).
 - `levels/level01` (11,5 MB): 1941 GameObjects, 678 meshes, 163 Texture2D, 45 AudioClips, 10 Shaders,
   sprites via 2D Toolkit (tk2d). Fase 1 ocupa ~**130 MB em RGBA32** (precisa ASTC para caber em 1 GB).
@@ -53,7 +52,7 @@ Portar/recompilar **99Vidas Definitive Edition** para o R36S (RK3326, Cortex-A35
   (versionCode 37), minSdk 22/targetSdk 31, **Unity 2021.3.11f1, IL2CPP, arm64-v8a + armeabi-v7a**.
 - Essa base **não tem conteúdo**: `assets/bin/Data/data.unity3d` = 976 KB (só managers + GUI/fontes), sem
   StreamingAssets, sem níveis.
-- Pacote completo: `/mnt/e/99vidas/99Vidas_1.0.6_APKPure.xapk` (226 MB) com
+- Pacote completo: `/mnt/e/99vidas/<pacote xapk do jogo>` (226 MB) com
   `Android/obb/com.qubyte.mobile.novenovevidas/main.37.com.qubyte.mobile.novenovevidas.obb` (176 MB).
 - O OBB tem o jogo inteiro: `assets/bin/Data/data.unity3d` (134 MB) + 19 `sharedassetsN.resource`;
   `unity_obb_guid` = `aa6c8a15-6aa4-4538-a056-df59fb6ef2d8` (igual ao `assets/unity_obb_guid` do APK).
@@ -102,18 +101,18 @@ Comandos-chave usados:
 
 ```bash
 # análise (sem Docker)
-DOTNET=$HOME/.dotnet/dotnet pmu version /mnt/e/99vidas/game64/99VidasGame_Data
-DOTNET=$HOME/.dotnet/dotnet pmu port check /mnt/e/99vidas/99Vidas_1.0.6_APKPure.xapk
+DOTNET=$HOME/.dotnet/dotnet pmu version /mnt/e/99vidas/game64/<Jogo>_Data
+DOTNET=$HOME/.dotnet/dotnet pmu port check /mnt/e/99vidas/<pacote xapk do jogo>
 DOTNET=$HOME/.dotnet/dotnet pmu diagnose /mnt/e/99vidas/work/99vidas/emuroot/run.log
 
 # port + release
-pmu port new 99vidas --data /mnt/e/99vidas/99Vidas_1.0.6_APKPure.xapk --route apk --out /mnt/e/99vidas/port
+pmu port new 99vidas --data /mnt/e/99vidas/<pacote xapk do jogo> --route apk --out /mnt/e/99vidas/port
 pmu port package /mnt/e/99vidas/port --out /mnt/e/99vidas/port/out
 
 # ensaio (setup + rig emulado)
 PM_7ZZ=<repo>/setup-rs/docker/7zzs.aarch64 \
   tools/port/rehearse.sh /mnt/e/99vidas/port/out/99vidas.zip \
-  /mnt/e/99vidas/99Vidas_1.0.6_APKPure.xapk /mnt/e/99vidas/work/99vidas 180
+  /mnt/e/99vidas/<pacote xapk do jogo> /mnt/e/99vidas/work/99vidas 180
 ```
 
 ## 5. Bloqueio da rota mono-arm64 (registrado para o upstream)
@@ -313,12 +312,12 @@ Testado no rig com `UA_POINTER=touch` ativo, pressionando só o pad:
 ## 10. Caminhos úteis
 
 ```
-/mnt/e/99vidas/99Vidas.Definitive.Edition-PLAZA/   ISO do repack (Windows)
+/mnt/e/99vidas/iso-do-build-pc/                     mídia do build de PC (Windows)
 /mnt/e/99vidas/game64/                             build de PC instalado (517 MB)
 /mnt/e/99vidas/re/Assembly-CSharp/                 fonte decompilado (1025 .cs)
 /mnt/e/99vidas/re/assets/                          sprites exportados (amostra)
 /mnt/e/99vidas/99vidas-1-0-6.apk                   APK base (sem conteúdo)
-/mnt/e/99vidas/99Vidas_1.0.6_APKPure.xapk          APK + OBB (226 MB, com o jogo)
+/mnt/e/99vidas/<pacote xapk do jogo>              APK + OBB (226 MB, com o jogo)
 /mnt/e/99vidas/port/                               port (port.toml, launcher, setup)
 /mnt/e/99vidas/port/out/99vidas.zip                release PortMaster (8,0 MB)
 /mnt/e/99vidas/work/99vidas/                       ensaio: roms/, emuroot/, earlier/, launch1.log
