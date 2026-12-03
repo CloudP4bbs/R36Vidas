@@ -7,7 +7,7 @@ próprios arquivos, obtidos de forma legítima.
 ## Regra da casa
 
 1. O port nunca embute `.apk`/`.obb`/dados do jogo no zip. O pacote traz `PUT_GAME_FILES_HERE.txt`.
-2. Nada de espelho de APK, repack, torrent ou "versão definitiva" de cena.
+2. Nada de espelho de APK ou pacote de origem não oficial.
 3. Não redistribuir os arquivos que você extrair — nem em grupo, nem em nuvem pública.
 
 ## Se você tem a versão Android (comprou/baixou quando estava na loja)
