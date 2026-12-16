@@ -1,73 +1,126 @@
-# R36Vidas — 99Vidas no R36S (PortMaster)
+# R36Vidas: 99Vidas no R36S
 
-Port **não oficial** do jogo **99Vidas** (QUByte Interactive, 2016) para o handheld **R36S**
-(Linux aarch64 com GLES 3 + PortMaster), feito com o
-[portmaster-unity](https://github.com/wild1walker/portmaster-unity): o jogo roda na **build de PC**
-(Unity 2017.4.8f1, Mono) dentro do player Android 64-bit do Unity, executado nativamente pelo
-`ua_host` — sem emulador, sem Android e sem tradução x86.
+Port não oficial de 99Vidas (QUByte Interactive, 2016) para o R36S com PortMaster. O jogo roda na
+build de PC (Windows, Unity 2017.4.8f1, Mono) dentro do player Android 64 bits do Unity, executado
+nativamente pelo `ua_host` do toolkit [portmaster-unity](https://github.com/wild1walker/portmaster-unity).
+Não usa emulador, Android nem tradução de x86.
 
-> ## Requisitos — leia antes de tudo
->
-> - **Você precisa ter o 99Vidas na sua conta Steam** (App ID `557040`) e baixar a **build
->   Windows** num PC. O port **não inclui nenhum arquivo do jogo**: o próprio aparelho converte a
->   **sua cópia** na primeira execução.
-> - **Este repositório não contém — e não pode receber — arquivos do jogo** (dados, executáveis,
->   músicas, sprites/arte do jogo) nem arquivos do Unity. Contribuições com esse tipo de conteúdo
->   serão removidas.
-> - **99Vidas é © QUByte Interactive.** Este é um projeto de fã, sem nenhuma afiliação com a QUByte
->   Interactive ou com a Unity Technologies. Use somente com uma cópia legalmente obtida.
-> - R36S (ou handheld aarch64 com GLES 3) com **PortMaster** instalado; uns **2 GB livres** no
->   cartão durante a instalação.
+Você precisa ter o jogo no Steam. O port não traz nenhum arquivo do jogo: o próprio R36S converte a
+sua cópia na primeira vez que o jogo abre.
 
-## Como instalar
+## O que você precisa
 
-1. No PC, com o Steam, instale o **99Vidas** (build Windows). Copie a pasta do jogo
-   (a que tem `99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
-   `99VidasGame_Data/`) — ou um arquivo `.zip`/`.7z`/`.tar.gz` dela — para dentro de
-   `ports/99vidas-pc/gamedata/` no cartão do R36S.
-2. Copie o pacote do port (**Releases**) para o cartão: o `99VidasGame.sh` vai para `ports/` e a
-   pasta `99vidas-pc/` para `ports/99vidas-pc/`. (Enquanto a release empacotada não está publicada,
-   monte o pacote a partir do código — `docs/technical.md`, seção 6.)
-3. No R36S, abra **99VidasGame** no menu Ports. O instalador do PortMaster mostra o progresso: ele
-   confere a sua cópia, converte o jogo para o aparelho e empacota (alguns minutos). Se interromper,
-   abra de novo: continua de onde parou. O log fica em `ports/99vidas-pc/patchlog.txt`.
-4. Quando terminar, o jogo abre. O setup consome a pasta do jogo em `gamedata/` (os arquivos vão
-   para o jogo convertido). O save fica em `ports/99vidas-pc/`.
+- 99Vidas na sua conta Steam (App 557040), com a build Windows baixada. É dela que saem os
+  arquivos do jogo.
+- R36S (ou outro handheld aarch64 com GLES 3) com PortMaster instalado.
+- Uns 2 GB livres no cartão durante a instalação. Depois de montado o port ocupa cerca de 550 MB.
+- Um PC para copiar as coisas para o cartão.
 
-> O cartão pode ser atualizado pelo mesmo caminho depois (basta substituir `ports/99vidas-pc/`).
+Não precisa de conta Unity, Unity Editor, licença Unity nem internet no aparelho.
+
+## Unity e licenças
+
+99Vidas foi feito em Unity 2017.4.8f1. O portmaster-unity reaproveita o player Android 64 bits
+dessa mesma linha do Unity: o `ua_host` é um runtime Linux que carrega a `libunity.so` e o Mono do
+player e entrega a eles os dados do jogo já convertidos. É isso que faz o jogo rodar nativo, sem
+camada de emulação.
+
+Onde o Unity entra:
+
+- Os arquivos do player (a `libunity.so`, o Mono e as classes) não são nossos e não saem do jogo.
+  Eles vêm de builds pequenas feitas com a mesma versão do Unity que o jogo usa. O toolkit chama
+  esses APKs doadores de donors. Eles são gerados com o Unity Editor e o Build Support para
+  Android e vão dentro do pacote do port (as pastas `donor/` e `setup/mono64/` do zip), do mesmo
+  jeito que os outros ports PortMaster de jogos Unity fazem. Não é conteúdo do 99Vidas.
+- Para jogar você não precisa de Unity nem de licença. A licença só entra para quem for gerar os
+  donors de novo, e o Unity Personal (gratuito) basta. A licença do Unity permite distribuir os
+  arquivos do player junto com builds feitas no editor, que é o que o pacote do port faz.
+- Os arquivos do 99Vidas (`99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
+  `99VidasGame_Data/`) são da QUByte Interactive. Nada disso está neste repositório nem no pacote
+  do port. Eles saem da sua cópia da Steam e a conversão acontece no seu aparelho. Não
+  redistribua esses arquivos.
+- Deste repositório o que é nosso é o código de patch, os stubs, os scripts e a documentação, sob
+  licença MIT (veja `LICENSE`). As bibliotecas de terceiros ficam com as licenças delas:
+  portmaster-unity (MIT, wild1walker), Mono.Cecil (MIT), .NET (MIT), SDL2 (zlib), Mono e Unity nas
+  licenças deles. A lista está em `NOTICE.md` e, no aparelho, em `ports/99vidas-pc/licenses/`.
+- Este projeto é de fã. Não tem relação com a QUByte Interactive nem com a Unity Technologies.
+
+## Instalação passo a passo
+
+### 1. Separe a build Windows do jogo (no PC, com Steam)
+
+1. Abra o Steam, ache o 99Vidas na Biblioteca e instale. É a versão de Windows que interessa.
+2. Clique com o botão direito em 99Vidas, abra Gerenciar e depois Procurar arquivos locais. O
+   Explorer abre a pasta do jogo.
+3. Confira que nela tem `99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
+   `99VidasGame_Data/`.
+4. Você pode copiar a pasta como está ou compactar em `.zip`, `.7z` ou `.tar.gz`. O setup aceita a
+   pasta ou um desses arquivos.
+
+### 2. Monte o cartão
+
+1. Descompacte o pacote do port dentro da pasta `ports/` do cartão. O zip traz `99VidasGame.sh`
+   (fica em `ports/`) e a pasta `99vidas-pc/`.
+2. Coloque a sua cópia do jogo (a pasta ou o arquivo compactado) dentro de
+   `ports/99vidas-pc/gamedata/`. O zip já cria essa pasta com um arquivo
+   `PUT_GAME_FILES_HERE.txt`; pode apagar esse arquivo.
+3. Ejete o cartão com segurança e devolva para o R36S.
+
+O pacote pronto vai ficar nas Releases deste repositório. Enquanto a primeira release não sai, dá
+para montar o pacote a partir do código, como está em `docs/technical.md` (seção 6).
+
+### 3. Primeira execução no R36S
+
+1. Ligue o R36S, abra o menu de Ports e escolha 99Vidas.
+2. O PortMaster roda o setup: confere a versão do Unity da sua cópia, escolhe o player, converte
+   os dados (shaders, texturas, settings, áudio) e monta o jogo no aparelho. Leva uns 5 a 10
+   minutos no R36S. O progresso aparece na tela e o log fica em `ports/99vidas-pc/patchlog.txt`.
+3. Se o aparelho desligar ou o setup parar no meio, abra o jogo de novo: ele retoma do passo onde
+   parou.
+4. No fim o jogo abre sozinho. O setup usa os arquivos de `ports/99vidas-pc/gamedata/` (eles são
+   consumidos na conversão). O save fica em `ports/99vidas-pc/SaveGame.dat`.
+
+### 4. Depois de instalado
+
+- O idioma padrão é PT-BR. Para trocar, use o Options do jogo.
+- Se algo der errado, o `ports/99vidas-pc/log.txt` é o log da última execução do jogo e o
+  `patchlog.txt` é o do setup.
+- Para atualizar o port mais tarde, guarde o `SaveGame.dat`, troque a pasta `99vidas-pc/` pela
+  versão nova e devolva o save.
 
 ## Controles
 
 | Botão | Menus | No jogo |
 |--|--|--|
-| D-pad / analógico esquerdo | Navegar | Andar (setas) |
-| **A** | Confirmar | Soco |
-| **B** | Voltar | Chute |
-| **X** | — | Pulo |
-| **Y** | — | Especial |
-| **L1** | — | Super |
-| **Start** | Iniciar / Confirmar | Pausa |
-| **Select** | Voltar | — |
-| Select + Start | Sair (hotkey do PortMaster) | |
+| D-pad / analógico esquerdo | Navegar | Andar |
+| A | Confirmar | Soco |
+| B | Voltar | Chute |
+| X | | Pulo |
+| Y | | Especial |
+| L1 | | Super |
+| Start | Iniciar / confirmar | Pausa |
+| Select | Voltar | |
+| Select + Start | Sair (atalho do PortMaster) | |
 
-O padrão já sai em **PT-BR** (o jogo tem localização nativa; dá para trocar em Options).
+## O que o port ajusta
 
-## O que foi ajustado (resumo)
+- Shaders: o conversor do toolkit tinha um erro para o formato de dados do Unity 2017.4 e
+  descartava perto de 140 variantes (Sprites/Default, partículas, fumaça, Amplify Color,
+  Standard). Sem elas os inimigos e a fumaça do jogo não apareciam. A correção está em
+  `converter/bindings-2017-dim-sampler.patch`.
+- Steam: a build de PC fecha sozinha quando o Steam não responde. O patch de IL troca a plataforma
+  `WinSteamPlatform` pela `WinGenericPlatform`, que salva o jogo em disco local.
+- Caminho dos dados: o jogo procurava os bundles em `StreamingAssets/PC/`, mas a build do Steam
+  guarda em `StreamingAssets/Steam/Win64/`. Outro patch de IL.
+- Controles: o pad entra como o teclado do jogador 1 (`UA_KEYMAP`). O Enter do teclado Android no
+  Unity 2017.4 chega como `(KeyCode)10`, não como `KeyCode.Return`, e o Escape vem da tecla Back.
+  Os getters de menu e os padrões do jogador foram ajustados para essas teclas. Os stubs ARM64 de
+  `XInputInterface` e `DS4InputBridge` evitam a `DllNotFoundException` quando o jogo procura
+  controles Xbox ou DS4.
+- Idioma: o padrão saiu em PT-BR (o `BestLocalizationLanguage` aponta para `Portuguese`).
 
-- **Shaders**: bug no conversor do toolkit para o layout de 2017.4 escondia ~140 variantes
-  (Sprites/Default, partículas/fumaça, Amplify Color, Standard…) e o jogo ficava sem inimigos e sem
-  fumaça. Corrigido em `converter/bindings-2017-dim-sampler.patch`.
-- **Sem Steam no aparelho**: a build de PC encerra se o Steam não responde; o patch de IL troca a
-  plataforma `WinSteamPlatform` por `WinGenericPlatform` (save local do PC).
-- **Caminho dos dados**: o jogo procurava os bundles em `StreamingAssets/PC/`; a build do Steam os
-  guarda em `StreamingAssets/Steam/Win64/`. Patch de IL.
-- **Controles nativos (sem cursor)**: o pad vira o *teclado* do jogador 1 (`UA_KEYMAP`), com as
-  teclas e os getters de GUI ajustados por IL (o Enter do teclado Android no Unity 2017.4 chega
-  como `(KeyCode)10`, não `KeyCode.Return`; o Escape vem da tecla *Back*). Stubs ARM64 para
-  `XInputInterface`/`DS4InputBridge` (o jogo não acha Xbox/DS4 e segue).
-- **Padrão PT-BR**: `BestLocalizationLanguage` fixado em `Portuguese` (o save novo nasce em PT-BR).
-
-Detalhes técnicos e como o pacote foi construído: [`docs/technical.md`](docs/technical.md).
+Os detalhes técnicos e o passo a passo do build estão em
+[`docs/technical.md`](docs/technical.md).
 
 ## Estrutura do repositório
 
@@ -75,22 +128,14 @@ Detalhes técnicos e como o pacote foi construído: [`docs/technical.md`](docs/t
 codepatch/      patcher de IL (Mono.Cecil) usado na Assembly-CSharp.dll do jogo
 stubs/          fontes C dos stubs ARM64 (XInputInterface, DS4InputBridge)
 converter/      patch do conversor (setup-rs/crates/shaderx/src/bindings.rs)
-pm/             arquivos do port (99VidasGame.sh, port.toml, port.env, README do port…)
-docs/           notas técnicas
+pm/             arquivos do port (99VidasGame.sh, port.toml, port.env, README do port)
+docs/           notas técnicas e o histórico da rota Android antiga
 ```
 
 ## Histórico
 
-- **v0.2** — rota **build de PC** (Unity 2017.4.8f1, Mono, `mono-arm64`): shaders completos,
-  controles nativos (sem cursor), PT-BR padrão. É a versão deste repositório.
-- v0.0.1 — rota Android (APK arm64 IL2CPP 2021.3.11f1) — abandonada (menos fiel; controles
-  dependiam de cursor/toque). Notas guardadas em `docs/historico-rota-android/`.
-
-## Créditos e licenças
-
-- **99Vidas** © QUByte Interactive. Todos os direitos do jogo são dos seus autores; nada do jogo
-  está (ou pode estar) aqui.
-- **portmaster-unity** (wild1walker) — MIT: `ua_host`, conversor e ferramentas (`pmu`).
-- **Mono.Cecil** (MIT), **.NET** (MIT), **SDL2** (zlib), **Mono** (licenças próprias), Unity ©
-  Unity Technologies.
-- O código e a documentação deste repositório são **MIT** (`LICENSE`).
+- v0.2: rota build de PC (Unity 2017.4.8f1, Mono, `mono-arm64`), shaders completos, controles
+  nativos sem cursor e PT-BR padrão. É a versão deste repositório.
+- v0.0.1: rota Android (APK arm64 IL2CPP 2021.3.11f1), abandonada. Os controles dependiam de
+  cursor e toque, e a conversão não ficou fiel ao jogo de PC. As notas estão em
+  `docs/historico-rota-android/`.

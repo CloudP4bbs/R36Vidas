@@ -1,7 +1,7 @@
 # Notas técnicas
 
 Como o port foi feito e por que cada ajuste existe. Tudo aqui é reproduzível a partir de uma cópia
-**legal** do 99Vidas (Steam App `557040`, build Windows, Unity 2017.4.8f1) — nenhum arquivo do jogo
+**legal** do 99Vidas (Steam App `557040`, build Windows, Unity 2017.4.8f1): nenhum arquivo do jogo
 é distribuído.
 
 ## 1. Rota `mono-arm64` (portmaster-unity)
@@ -38,7 +38,7 @@ Depois: 338/341 shaders, 935 programas; restam 3 avisos inofensivos (`Hidden/Bli
 Rebuild do `pmu`: `bash setup-rs/tools/build_pmu.sh tools/port/out/pmu` (na raiz do clone do
 toolkit) e `pmu port package` de novo.
 
-## 3. Patch de IL — `codepatch/Program.cs` (Mono.Cecil)
+## 3. Patch de IL em `codepatch/Program.cs` (Mono.Cecil)
 
 Roda sobre a `Assembly-CSharp.dll` **do aparelho** (a que está dentro do APK). Cada item imprime
 `ok`/conta o que achou e aborta se nada foi encontrado (para não gerar build meio-patchada).
@@ -72,7 +72,7 @@ a:enter,b:back,x:o,y:l,l1:p,start:tab,select:back
 
 - sem `UA_POINTER` (nada de cursor de mouse);
 - `b:back` / `select:back`: no Android a tecla *Back* é lida pelo Unity como `KeyCode.Escape`
-  (`escape` = KEYCODE_ESCAPE não é mapeada pelo player do Unity 2017.4 — o chute não funcionava);
+  (`escape` = KEYCODE_ESCAPE não é mapeada pelo player do Unity 2017.4; o chute não funcionava);
 - `a:enter` (KEYCODE_ENTER) → Unity entrega `(KeyCode)10` (ver item 5 do patch).
 
 ## 5. Stubs ARM64 (`stubs/`)
