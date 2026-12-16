@@ -1,0 +1,35 @@
+diff --git a/setup-rs/crates/shaderx/src/bindings.rs b/setup-rs/crates/shaderx/src/bindings.rs
+index 5522ec9..8a786ab 100644
+--- a/setup-rs/crates/shaderx/src/bindings.rs
++++ b/setup-rs/crates/shaderx/src/bindings.rs
+@@ -91,6 +91,7 @@ pub struct Binding {
+ 
+ impl Binding {
+     /// A texture's dimension (Unity's TextureDimension: 2 2D, 3 3D, 4 cube, 5 2D array).
++    /// Before 2018.2 the entry packs it with the sampler index in one int: dim | sampler << 8.
+     pub fn dim(&self) -> Option<i32> {
+         if self.kind != KIND_TEXTURE {
+             return None;
+@@ -98,11 +99,12 @@ impl Binding {
+         Some(if self.packed {
+             self.extra[1] >> 1
+         } else {
+-            self.extra[0]
++            self.extra[0] & 0xff
+         })
+     }
+ 
+     /// A texture's sampler index (-1: an inline sampler state).
++    /// Before 2018.2 it is the high bits of extra[0] (dim | sampler << 8).
+     pub fn sampler(&self) -> Option<i32> {
+         if self.kind != KIND_TEXTURE {
+             return None;
+@@ -110,7 +112,7 @@ impl Binding {
+         Some(if self.packed {
+             self.extra[0]
+         } else {
+-            self.extra[1]
++            self.extra[0] >> 8
+         })
+     }
+ 

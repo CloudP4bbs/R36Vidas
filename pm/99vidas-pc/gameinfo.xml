@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./99VidasGame.sh</path>
+    <name>99VidasGame</name>
+    <desc>99VidasGame on Unity's 64-bit Android player (its own code on Unity's Mono, shipped with the port).</desc>
+    <image>./99vidas-pc/screenshot.png</image>
+  </game>
+</gameList>
