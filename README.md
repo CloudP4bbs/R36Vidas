@@ -25,8 +25,9 @@ Port **não oficial** do jogo **99Vidas** (QUByte Interactive, 2016) para o hand
    (a que tem `99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
    `99VidasGame_Data/`) — ou um arquivo `.zip`/`.7z`/`.tar.gz` dela — para dentro de
    `ports/99vidas-pc/gamedata/` no cartão do R36S.
-2. Copie o pacote do port (veja **Releases**) para o cartão: o `99VidasGame.sh` vai para
-   `ports/` e a pasta `99vidas-pc/` para `ports/99vidas-pc/`.
+2. Copie o pacote do port (**Releases**) para o cartão: o `99VidasGame.sh` vai para `ports/` e a
+   pasta `99vidas-pc/` para `ports/99vidas-pc/`. (Enquanto a release empacotada não está publicada,
+   monte o pacote a partir do código — `docs/technical.md`, seção 6.)
 3. No R36S, abra **99VidasGame** no menu Ports. O instalador do PortMaster mostra o progresso: ele
    confere a sua cópia, converte o jogo para o aparelho e empacota (alguns minutos). Se interromper,
    abra de novo: continua de onde parou. O log fica em `ports/99vidas-pc/patchlog.txt`.
