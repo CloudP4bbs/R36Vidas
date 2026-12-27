@@ -108,9 +108,10 @@ O `patchscript` do setup rodou no PC (x86_64), fora do handheld, para evitar ida
 - `GAMEDIR=… DEVICE_ARCH=aarch64 controlfolder=<dir com 7zzs.aarch64> PORT_TITLE=99VidasGame
   PORT_NAME=99vidas-pc PMU_TPK=… bash setup/patchscript`.
 
-Depois: o `Assembly-CSharp.dll` dentro de `99VidasGame.apk` foi substituído pela versão do
-`codepatch` (zip reescrito com entradas STORED, como o original), os stubs e o `plugins.map`
-foram para `lib/`, e o `port.env` recebeu o `UA_KEYMAP`.
+Depois (v0.2, à mão): o `Assembly-CSharp.dll` dentro de `99VidasGame.apk` foi substituído pela
+versão do `codepatch` (zip reescrito com entradas STORED, como o original), os stubs e o
+`plugins.map` foram para `lib/`, e o `port.env` recebeu o `UA_KEYMAP`. Desde a v0.3 o setup aplica
+o `codepatch` sozinho no empacotamento (seção 8).
 
 ## 7. Build Linux da Steam (depot 557043)
 
@@ -137,8 +138,19 @@ com maiúscula, mas a pasta vem `scenes/`; num sistema de arquivos que diferenci
 dá tela preta na abertura, com `Scene 'Splashes' couldn't be loaded` no log. Criar um link
 `Scenes -> scenes` na pasta resolve. No cartão do R36S (exFAT/FAT32) isso não ocorre.
 
-Próximo passo para uma release de um clique: embutir o `codepatch` como
-`files.assembly_patches = [{name = "Assembly-CSharp.dll", command = "{setup}/files/codepatch {managed} {out}"}]`
-com um build `dotnet publish -r linux-arm64 --self-contained` no `port.toml` (ver
-`docs/porting.md` do portmaster-unity, "A port's own assembly patch"), e os stubs/port.env no
-pacote.
+## 8. Release v0.3: codepatch embutido no setup
+
+Até a v0.2 o `Assembly-CSharp.dll` do APK era trocado à mão depois do setup. Na v0.3 o próprio
+setup faz:
+
+- `port.toml`: `files.assembly_patches = [{ name = "Assembly-CSharp.dll", command = "{setup}/files/codepatch {managed}/Assembly-CSharp.dll {out}/Assembly-CSharp.dll {managed}", files = [] }]`.
+  O `pmu android-data` roda o comando antes de empacotar (o `patchscript` passa `--game-managed` e
+  `--assembly-patch`; o `codepatch` imprime `build: Windows|Linux (...)`, os itens e `written`).
+- `[build]` do `port.toml` roda `bash codepatch/build.sh` (NET 8, self-contained single file
+  linux-arm64, 13,3 MB) e o `[build.outputs]` põe o binário em `setup/files/codepatch` do zip.
+- `codepatch.csproj` passou para `net8.0` + `RollForward=Major` (igual ao `asmpatch`), sem trim
+  problemático.
+
+Verificado: o `setup/files/codepatch` do zip roda em aarch64 (container `--platform linux/arm64`)
+e gera `Assembly-CSharp.dll` patcheada idêntica à do `codepatch` x86_64 (mesmo md5), nas builds
+Windows e Linux.

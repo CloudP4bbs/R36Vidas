@@ -126,7 +126,9 @@ UA_KEYMAP = "up:up,down:down,left:left,right:right,lup:up,ldown:down,lleft:left,
 [files]
 plugins = []
 managed = []
-assembly_patches = []
+assembly_patches = [
+  { name = "Assembly-CSharp.dll", command = "{setup}/files/codepatch {managed}/Assembly-CSharp.dll {out}/Assembly-CSharp.dll {managed}", files = [] },
+]
 hooks = {}
 extra = []
 own = []
@@ -135,9 +137,10 @@ own = []
 # they make put into the port folder (outputs = {"setup/files/x" = "{build}/x"}), and their licences
 # (licenses = {"LICENSE.x.txt" = "path" or "{build}/path"})
 [build]
-commands = []
-outputs = {}
+commands = ["bash codepatch/build.sh", "cp codepatch/out/linux-arm64/codepatch \"$BUILD/codepatch\""]
 licenses = {}
+[build.outputs]
+"setup/files/codepatch" = "{build}/codepatch"
 
 # Questions PortMaster's patcher asks before the setup (each answer is kept for later runs), e.g.:
 # [[questions]]

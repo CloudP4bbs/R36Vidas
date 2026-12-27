@@ -76,19 +76,22 @@ Notas para quem está no Linux:
 
 #### Atalho no Windows: instalador (para quem não tem experiência)
 
-A pasta [`windows/`](windows/) traz o instalador `Instalar-99Vidas-R36S.bat`, um assistente que
-faz os passos 1 e 2 sozinho, no próprio PC:
+A pasta [`windows/`](windows/) traz dois instaladores que fazem os passos 1 e 2 sozinhos, no
+próprio PC: o com janela, [`Instalar-99Vidas-R36S-Gui.bat`](windows/) (recomendado para quem não
+tem experiência), e o de texto, `Instalar-99Vidas-R36S.bat`.
 
-1. Baixe o `99vidas-pc.zip` nas Releases deste repositório e deixe na mesma pasta do `.bat`
+1. Baixe o `99vidas-pc.zip` na última release
+   ([Releases](https://github.com/CloudP4bbs/R36Vidas/releases)) e deixe na mesma pasta do `.bat`
    (ou em `Downloads`).
-2. Conecte o cartão do R36S no PC e dê dois cliques em `Instalar-99Vidas-R36S.bat`.
-3. Responda as poucas perguntas (a resposta recomendada já é a padrão: é só Enter). O assistente
-   acha o 99Vidas instalado pelo Steam, acha o cartão, descompacta o pacote em `ports/` e copia os
-   arquivos do jogo para `ports/99vidas-pc/gamedata/99Vidas - The Game/`.
+2. Conecte o cartão do R36S no PC e dê dois cliques no `Instalar-99Vidas-R36S-Gui.bat` (ou no
+   `.bat` de texto, e responda as perguntas; a resposta recomendada já é a padrão: é só Enter).
+3. A janela mostra o jogo do Steam encontrado, o cartão e o pacote, com botões para escolher à mão
+   se algo não for achado. Clique em "Instalar no cartão": ele descompacta o pacote em `ports/` e
+   copia os arquivos do jogo para `ports/99vidas-pc/gamedata/99Vidas - The Game/`.
 4. Ejete o cartão e ponha no R36S. Siga para o passo 3.
 
-O instalador funciona com a build Windows e com a build Linux e ainda funciona com o jogo já
-instalado ou com o cartão vazio. O registro fica em `windows/instalador-log.txt`.
+Os instaladores funcionam com a build Windows e com a build Linux e deixam o cartão pronto mesmo
+com o jogo já instalado ou o cartão vazio. O registro fica em `windows/instalador-log.txt`.
 
 #### Manualmente (Linux/macOS ou quem preferir)
 
@@ -99,8 +102,9 @@ instalado ou com o cartão vazio. O registro fica em `windows/instalador-log.txt
    `PUT_GAME_FILES_HERE.txt`; pode apagar esse arquivo.
 3. Ejete o cartão com segurança e devolva para o R36S.
 
-O pacote pronto vai ficar nas Releases deste repositório. Enquanto a primeira release não sai, dá
-para montar o pacote a partir do código, como está em `docs/technical.md` (seção 6).
+O pacote pronto está nas Releases deste repositório: baixe o `99vidas-pc.zip` da última release
+([Releases](https://github.com/CloudP4bbs/R36Vidas/releases)). Para montar o pacote a partir do
+código, veja `docs/technical.md` (seção 6).
 
 ### 3. Primeira execução no R36S
 
@@ -161,18 +165,22 @@ Os detalhes técnicos e o passo a passo do build estão em
 ## Estrutura do repositório
 
 ```
-codepatch/      patcher de IL (Mono.Cecil) usado na Assembly-CSharp.dll do jogo
+codepatch/      patcher de IL (Mono.Cecil) usado na Assembly-CSharp.dll do jogo, com build.sh
 stubs/          fontes C dos stubs ARM64 (XInputInterface, DS4InputBridge)
 converter/      patch do conversor (setup-rs/crates/shaderx/src/bindings.rs)
-windows/        instalador para Windows (Instalar-99Vidas-R36S.bat) que prepara o cartão
+windows/        instaladores para Windows (texto e janela) que preparam o cartão
 pm/             arquivos do port (99VidasGame.sh, port.toml, port.env, README do port)
 docs/           notas técnicas e o histórico da rota Android antiga
 ```
 
 ## Histórico
 
+- v0.3: primeira release pública. O setup aplica o patch de IL sozinho (`files.assembly_patches`
+  com `setup/files/codepatch`, build self-contained linux-arm64); aceita a build Windows e a build
+  Linux do Steam (`d3d11` + `glcore`); instalador para Windows com janela e de texto; README e
+  notas técnicas revisadas.
 - v0.2: rota build de PC (Unity 2017.4.8f1, Mono, `mono-arm64`), shaders completos, controles
-  nativos sem cursor e PT-BR padrão. É a versão deste repositório.
+  nativos sem cursor e PT-BR padrão.
 - v0.0.1: rota Android (APK arm64 IL2CPP 2021.3.11f1), abandonada. Os controles dependiam de
   cursor e toque, e a conversão não ficou fiel ao jogo de PC. As notas estão em
   `docs/historico-rota-android/`.

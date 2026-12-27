@@ -1,11 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- codepatch: IL patch for 99Vidas' Assembly-CSharp.dll (Windows and Linux builds).
+       build.sh builds it for any machine with .NET 8 and self-contained for linux-arm64. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
     <Nullable>disable</Nullable>
     <AssemblyName>codepatch</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Mono.Cecil" Version="0.11.5" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
   </ItemGroup>
 </Project>
