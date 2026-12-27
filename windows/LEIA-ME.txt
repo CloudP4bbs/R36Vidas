@@ -1,0 +1,37 @@
+﻿99Vidas no R36S - instalador para Windows
+==========================================
+
+Para quem nao tem experiencia: este assistente deixa o cartao do R36S pronto para o port
+99Vidas, sem voce precisar mexer em pastas nem compactar nada.
+
+O que voce precisa ter no PC:
+- Windows 10 ou 11 (o PowerShell ja vem junto).
+- O 99Vidas instalado pelo Steam (app 557040).
+- O pacote do port: o arquivo 99vidas-pc.zip (baixe nas Releases do repositorio
+  https://github.com/CloudP4bbs/R36Vidas).
+- O cartao do R36S (pode estar no leitor de cartao do PC).
+
+Como usar:
+1. Deixe o 99vidas-pc.zip nesta mesma pasta (ou na pasta Downloads).
+2. Conecte o cartao do R36S no PC.
+3. De dois cliques em Instalar-99Vidas-R36S.bat.
+4. Responda as poucas perguntas (ele sugere as respostas certas: e so apertar Enter).
+5. No fim ele avisa que esta tudo pronto: ejete o cartao e ponha no R36S.
+
+O que o instalador faz:
+1. Acha o 99Vidas instalado pelo Steam (pasta da build Windows ou da build Linux).
+2. Acha o cartao do R36S (a pasta ports em EASYROMS\ports ou roms\ports).
+3. Descompacta o 99vidas-pc.zip dentro de ports\.
+4. Copia os arquivos do jogo para ports\99vidas-pc\gamedata\99Vidas - The Game\.
+5. Confere se ficou tudo no lugar e mostra um resumo.
+
+Na primeira vez que voce abrir o 99Vidas no R36S (menu Ports), o proprio aparelho converte
+o jogo e monta a build. Leva uns 5 a 10 minutos e acontece so uma vez.
+
+Se algo der errado:
+- O instalador mostra a mensagem em vermelho e nao apaga nada.
+- O registro do que aconteceu fica em instalador-log.txt, nesta pasta.
+- Rode de novo depois de corrigir (por exemplo, instalar o 99Vidas no Steam).
+
+Nada do jogo vai junto com o port nem com este instalador: os arquivos do jogo sao copiados
+da sua propria copia do Steam, no seu PC.

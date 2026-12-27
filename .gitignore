@@ -5,3 +5,6 @@ obj/
 *.zip
 *.dat
 out/
+
+# registro do assistente do Windows
+instalador-log.txt

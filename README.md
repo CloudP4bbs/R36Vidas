@@ -74,6 +74,24 @@ Notas para quem está no Linux:
 
 ### 2. Monte o cartão
 
+#### Atalho no Windows: instalador (para quem não tem experiência)
+
+A pasta [`windows/`](windows/) traz o instalador `Instalar-99Vidas-R36S.bat`, um assistente que
+faz os passos 1 e 2 sozinho, no próprio PC:
+
+1. Baixe o `99vidas-pc.zip` nas Releases deste repositório e deixe na mesma pasta do `.bat`
+   (ou em `Downloads`).
+2. Conecte o cartão do R36S no PC e dê dois cliques em `Instalar-99Vidas-R36S.bat`.
+3. Responda as poucas perguntas (a resposta recomendada já é a padrão: é só Enter). O assistente
+   acha o 99Vidas instalado pelo Steam, acha o cartão, descompacta o pacote em `ports/` e copia os
+   arquivos do jogo para `ports/99vidas-pc/gamedata/99Vidas - The Game/`.
+4. Ejete o cartão e ponha no R36S. Siga para o passo 3.
+
+O instalador funciona com a build Windows e com a build Linux e ainda funciona com o jogo já
+instalado ou com o cartão vazio. O registro fica em `windows/instalador-log.txt`.
+
+#### Manualmente (Linux/macOS ou quem preferir)
+
 1. Descompacte o pacote do port dentro da pasta `ports/` do cartão. O zip traz `99VidasGame.sh`
    (fica em `ports/`) e a pasta `99vidas-pc/`.
 2. Coloque a sua cópia do jogo (a pasta ou o arquivo compactado) dentro de
@@ -146,6 +164,7 @@ Os detalhes técnicos e o passo a passo do build estão em
 codepatch/      patcher de IL (Mono.Cecil) usado na Assembly-CSharp.dll do jogo
 stubs/          fontes C dos stubs ARM64 (XInputInterface, DS4InputBridge)
 converter/      patch do conversor (setup-rs/crates/shaderx/src/bindings.rs)
+windows/        instalador para Windows (Instalar-99Vidas-R36S.bat) que prepara o cartão
 pm/             arquivos do port (99VidasGame.sh, port.toml, port.env, README do port)
 docs/           notas técnicas e o histórico da rota Android antiga
 ```
