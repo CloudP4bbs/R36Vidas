@@ -35,11 +35,13 @@ cover = "cover.png"
 # converter supports), how READMEs and messages describe it (what), its size in MB; and for
 # gameinfo.xml (the frontend's game list): developer, publisher, release_date (YYYY-MM-DD),
 # genre (default: the first of port.genres), description (default: port.desc), url (its page)
+# (build = "windows": the Windows build is the main one; the Linux build, same data folder and
+#  Unity version, is accepted too through "what" and the converter's d3d11 + glcore shaders)
 [game]
 data = "99VidasGame_Data"
 build = "windows"
 unity_versions = ["2017.4.40f1"]  # (data 2017.4.8f1 runs on this player, retargeted; setup.env UNITY_VERSIONS=2017.4.8f1 accepts it)
-what = "the Windows build of 99VidasGame (Unity 2017.4.8f1): its folder, the archive it came in (.zip, .7z, .tar.gz)"
+what = "the PC build of 99VidasGame (Unity 2017.4.8f1, from Steam): the Windows build or the Linux build, its folder or the archive it came in (.zip, .7z, .tar.gz)"
 size_mb = 516
 setup_space_mb = 0
 developer = ""
@@ -73,7 +75,7 @@ steps = ["shaders", "settings", "audio", "quality"]
 [convert.settings]
 graphics_apis = [11]
 [convert.shaders]
-from = ["d3d11"]
+from = ["d3d11", "glcore"]
 
 # pmu android-data: asmpatch = auto (run tools/asmpatch; it changes only what it
 # finds: Rewired, the Input System package; PlayMaker's exact optimizations) | off |
@@ -100,9 +102,9 @@ args = []
 # UA_DPAD_STICK = "auto" (the d-pad drives the left stick on handhelds without sticks)
 [runtime]
 # The pad drives the game as player 1's keyboard (patched KeyboardInput/ResetKeyBindings in the
-# assembly patch): d-pad/left stick = arrows, A = Return (confirm/punch), B = Escape (back/kick),
-# X = O (jump), Y = L (special), L1 = P (super), Start = Tab (pause), Select = Escape.
-UA_KEYMAP = "up:up,down:down,left:left,right:right,lup:up,ldown:down,lleft:left,lright:right,a:enter,b:escape,x:o,y:l,l1:p,start:tab,select:escape"
+# assembly patch): d-pad/left stick = arrows, A = Return (confirm/punch), B = Back (back/kick),
+# X = O (jump), Y = L (special), L1 = P (super), Start = Tab (pause), Select = Back.
+UA_KEYMAP = "up:up,down:down,left:left,right:right,lup:up,ldown:down,lleft:left,lright:right,a:enter,b:back,x:o,y:l,l1:p,start:tab,select:back"
 
 # the Low picture: more of the environment on every handheld (no setup question offers another;
 # UA_PICTURE=high set by hand at the top of port.env skips it): reductions of the picture,

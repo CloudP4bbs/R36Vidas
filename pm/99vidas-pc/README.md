@@ -7,8 +7,7 @@ handheld.
 
 ## What you need
 
-- **the Windows build of 99VidasGame (Unity 2017.4.8f1): its folder, the archive it came in (.zip, .7z, .tar.gz).** The setup checks the Unity version it was built with (this port is made
-  for 2017.4.8f1).
+- **the PC build of 99VidasGame from Steam (Unity 2017.4.8f1): the Windows build or the Linux build, its folder or the archive it came in (.zip, .7z, .tar.gz).** The Windows build is the usual one. The setup checks the Unity version it was built with (this port is made for 2017.4.8f1).
 - Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player); nothing is downloaded, no Wi-Fi.
 - About 2 GB free on the card during the setup.
 - A 64-bit (aarch64) handheld with GLES 3 (no 32-bit userland needed).

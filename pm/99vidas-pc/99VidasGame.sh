@@ -73,9 +73,9 @@ if [ ! -f "$GAMEDIR/.setup_done" ]; then
   fi
   if [ ! -f "$GAMEDIR/.setup_done" ]; then
     if [ -f "$GAMEDIR/setup/patchscript" ]; then
-      pm_message "99VidasGame is not set up yet: put the Windows build of 99VidasGame (Unity 2017.4.8f1): its folder, the archive it came in (.zip, .7z, .tar.gz) in ports/99vidas-pc/gamedata and launch again (ports/99vidas-pc/README.md; log: ports/99vidas-pc/patchlog.txt)."
+      pm_message "99VidasGame is not set up yet: put the PC build of 99VidasGame from Steam (Unity 2017.4.8f1; the Windows build or the Linux build): its folder or the archive it came in (.zip, .7z, .tar.gz) in ports/99vidas-pc/gamedata and launch again (ports/99vidas-pc/README.md; log: ports/99vidas-pc/patchlog.txt)."
     else    # (no setup to run: the port's folder without its setup/, e.g. deleted, or copied without it)
-      pm_message "99VidasGame is not set up and its setup files are missing. Install the port again (unzip it over your ports folder), put the Windows build of 99VidasGame (Unity 2017.4.8f1): its folder, the archive it came in (.zip, .7z, .tar.gz) in ports/99vidas-pc/gamedata if it is not there any more, and launch again."
+      pm_message "99VidasGame is not set up and its setup files are missing. Install the port again (unzip it over your ports folder), put the PC build of 99VidasGame from Steam (Unity 2017.4.8f1; the Windows build or the Linux build): its folder or the archive it came in (.zip, .7z, .tar.gz) in ports/99vidas-pc/gamedata if it is not there any more, and launch again."
     fi
     sleep 8
     pm_finish

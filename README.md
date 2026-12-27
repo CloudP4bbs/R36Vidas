@@ -1,16 +1,18 @@
 # R36Vidas: 99Vidas no R36S
 
 Port não oficial de 99Vidas (QUByte Interactive, 2016) para o R36S com PortMaster. O jogo roda na
-build de PC (Windows, Unity 2017.4.8f1, Mono) dentro do player Android 64 bits do Unity, executado
-nativamente pelo `ua_host` do toolkit [portmaster-unity](https://github.com/wild1walker/portmaster-unity).
-Não usa emulador, Android nem tradução de x86.
+build de PC do Steam (Windows ou Linux, Unity 2017.4.8f1, Mono) dentro do player Android 64 bits
+do Unity, executado nativamente pelo `ua_host` do toolkit
+[portmaster-unity](https://github.com/wild1walker/portmaster-unity). Não usa emulador, Android nem
+tradução de x86.
 
 Você precisa ter o jogo no Steam. O port não traz nenhum arquivo do jogo: o próprio R36S converte a
 sua cópia na primeira vez que o jogo abre.
 
 ## O que você precisa
 
-- 99Vidas na sua conta Steam (App 557040), com a build Windows baixada. É dela que saem os
+- 99Vidas na sua conta Steam (App 557040), com a build de PC baixada: a de Windows ou a de Linux.
+  A de Windows é a mais usada e a mais testada; a de Linux também funciona. É dela que saem os
   arquivos do jogo.
 - R36S (ou outro handheld aarch64 com GLES 3) com PortMaster instalado.
 - Uns 2 GB livres no cartão durante a instalação. Depois de montado o port ocupa cerca de 550 MB.
@@ -35,10 +37,10 @@ Onde o Unity entra:
 - Para jogar você não precisa de Unity nem de licença. A licença só entra para quem for gerar os
   donors de novo, e o Unity Personal (gratuito) basta. A licença do Unity permite distribuir os
   arquivos do player junto com builds feitas no editor, que é o que o pacote do port faz.
-- Os arquivos do 99Vidas (`99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
-  `99VidasGame_Data/`) são da QUByte Interactive. Nada disso está neste repositório nem no pacote
-  do port. Eles saem da sua cópia da Steam e a conversão acontece no seu aparelho. Não
-  redistribua esses arquivos.
+- Os arquivos do 99Vidas (`99VidasGame_Data/`, `99VidasGame.exe`, `UnityPlayer.dll`,
+  `steam_api64.dll` na build Windows; `99VidasGame_Data/` e `99VidasGame.x86_64` na build Linux)
+  são da QUByte Interactive. Nada disso está neste repositório nem no pacote do port. Eles saem da
+  sua cópia da Steam e a conversão acontece no seu aparelho. Não redistribua esses arquivos.
 - Deste repositório o que é nosso é o código de patch, os stubs, os scripts e a documentação, sob
   licença MIT (veja `LICENSE`). As bibliotecas de terceiros ficam com as licenças delas:
   portmaster-unity (MIT, wild1walker), Mono.Cecil (MIT), .NET (MIT), SDL2 (zlib), Mono e Unity nas
@@ -47,15 +49,28 @@ Onde o Unity entra:
 
 ## Instalação passo a passo
 
-### 1. Separe a build Windows do jogo (no PC, com Steam)
+### 1. Separe a build de PC do jogo (no PC, com Steam)
 
-1. Abra o Steam, ache o 99Vidas na Biblioteca e instale. É a versão de Windows que interessa.
-2. Clique com o botão direito em 99Vidas, abra Gerenciar e depois Procurar arquivos locais. O
-   Explorer abre a pasta do jogo.
-3. Confira que nela tem `99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e a pasta
-   `99VidasGame_Data/`.
+1. Abra o Steam, ache o 99Vidas na Biblioteca e instale. Serve a build Windows ou a build Linux;
+   a de Windows é a mais comum e a mais testada.
+2. Clique com o botão direito em 99Vidas, abra Gerenciar e depois Procurar arquivos locais. Abre o
+   Explorer (ou o gerenciador de arquivos) na pasta do jogo.
+3. Confira o que tem na pasta:
+   - build Windows: `99VidasGame.exe`, `UnityPlayer.dll`, `steam_api64.dll` e `99VidasGame_Data/`;
+   - build Linux: `99VidasGame.x86_64` e `99VidasGame_Data/`.
 4. Você pode copiar a pasta como está ou compactar em `.zip`, `.7z` ou `.tar.gz`. O setup aceita a
    pasta ou um desses arquivos.
+
+Notas para quem está no Linux:
+
+- O Steam instala a build Linux por padrão. Para jogar no próprio PC Linux, ela costuma abrir
+  em tela preta: o jogo procura `StreamingAssets/Steam/Scenes/` (com maiúscula) e a pasta vem
+  como `scenes/`. No cartão do R36S isso não atrapalha, porque o sistema de arquivos não
+  diferencia maiúsculas de minúsculas.
+- Para pegar a build Windows no Linux (a recomendada para o port), force o Proton em 99Vidas:
+  Propriedades do jogo, Compatibilidade, "Forçar o uso de uma ferramenta específica..." e escolha
+  um Proton. O Steam baixa a build Windows. Pelo SteamCMD dá para baixar só esse depot:
+  `download_depot 557040 557044`.
 
 ### 2. Monte o cartão
 
@@ -107,11 +122,14 @@ para montar o pacote a partir do código, como está em `docs/technical.md` (se�
 - Shaders: o conversor do toolkit tinha um erro para o formato de dados do Unity 2017.4 e
   descartava perto de 140 variantes (Sprites/Default, partículas, fumaça, Amplify Color,
   Standard). Sem elas os inimigos e a fumaça do jogo não apareciam. A correção está em
-  `converter/bindings-2017-dim-sampler.patch`.
+  `converter/bindings-2017-dim-sampler.patch`. A conversão aceita os shaders Direct3D 11 (build
+  Windows) e os shaders OpenGL Core (build Linux).
 - Steam: a build de PC fecha sozinha quando o Steam não responde. O patch de IL troca a plataforma
-  `WinSteamPlatform` pela `WinGenericPlatform`, que salva o jogo em disco local.
+  de Steam pela genérica de PC (`WinSteamPlatform` → `WinGenericPlatform` na build Windows,
+  `LinuxSteamPlatform` → `LinuxGenericPlatform` na build Linux), que salva o jogo em disco local.
 - Caminho dos dados: o jogo procurava os bundles em `StreamingAssets/PC/`, mas a build do Steam
-  guarda em `StreamingAssets/Steam/Win64/`. Outro patch de IL.
+  guarda em `StreamingAssets/Steam/Win64/` (Windows) ou `StreamingAssets/Steam/` (Linux). Outro
+  patch de IL.
 - Controles: o pad entra como o teclado do jogador 1 (`UA_KEYMAP`). O Enter do teclado Android no
   Unity 2017.4 chega como `(KeyCode)10`, não como `KeyCode.Return`, e o Escape vem da tecla Back.
   Os getters de menu e os padrões do jogador foram ajustados para essas teclas. Os stubs ARM64 de

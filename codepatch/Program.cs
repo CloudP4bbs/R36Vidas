@@ -32,24 +32,37 @@ class P {
     res.AddSearchDirectory(a.Length > 2 ? a[2] : ".");
     var mod = ModuleDefinition.ReadModule(inp, new ReaderParameters { ReadWrite = false, AssemblyResolver = res });
 
-    // 1) PlatformEnvironment..cctor: WinSteamPlatform.Create -> WinGenericPlatform.Create
+    // The game ships two desktop builds of the same data: Windows (WinSteamPlatform, bundles in
+    // StreamingAssets/Steam/Win64/) and Linux (LinuxSteamPlatform, bundles in StreamingAssets/Steam/).
+    bool win = mod.GetType("Platform.WinSteamPlatform") != null;
+    string steamPlatform = win ? "WinSteamPlatform" : "LinuxSteamPlatform";
+    string genericPlatform = win ? "WinGenericPlatform" : "LinuxGenericPlatform";
+    string aocPath = win ? "/Steam/Win64/" : "/Steam/";
+    var genericType = mod.GetType("Platform." + genericPlatform);
+    if (mod.GetType("Platform." + steamPlatform) == null || genericType == null) {
+      Console.WriteLine("ABORT: no Windows or Linux platform in this Assembly-CSharp.dll");
+      return 2;
+    }
+    Console.WriteLine("build: " + (win ? "Windows" : "Linux") + " (" + steamPlatform + " -> " + genericPlatform + ", bundles " + aocPath + ")");
+
+    // 1) PlatformEnvironment..cctor: (Win|Linux)SteamPlatform.Create -> (Win|Linux)GenericPlatform.Create
     var pe = mod.GetType("PlatformEnvironment");
     var cctor = pe.Methods.First(m => m.Name == ".cctor");
-    var winGeneric = mod.GetType("Platform.WinGenericPlatform").Methods.First(m => m.Name == "Create" && m.Parameters.Count == 0);
+    var genericCreate = genericType.Methods.First(m => m.Name == "Create" && m.Parameters.Count == 0);
     int n1 = 0;
     foreach (var i in cctor.Body.Instructions) {
-      if (i.OpCode == OpCodes.Call && i.Operand is MethodReference mr && mr.Name == "Create" && mr.DeclaringType.Name == "WinSteamPlatform") {
-        i.Operand = winGeneric; n1++;
+      if (i.OpCode == OpCodes.Call && i.Operand is MethodReference mr && mr.Name == "Create" && mr.DeclaringType.Name == steamPlatform) {
+        i.Operand = genericCreate; n1++;
       }
     }
     Console.WriteLine("1) cctor platform calls patched: " + n1);
 
-    // 2) PCGamePlatform AOC paths: "/PC/" -> "/Steam/Win64/"
+    // 2) PCGamePlatform AOC paths: "/PC/" -> "/Steam/Win64/" (Windows) or "/Steam/" (Linux)
     int n2 = 0;
     var pgp = mod.GetType("Platform.PCGamePlatform");
     foreach (var m in pgp.Methods.Where(x => x.Name == "GetInternalAOCPath" || x.Name == "GetExternalAOCPath")) {
       foreach (var i in m.Body.Instructions) {
-        if (i.OpCode == OpCodes.Ldstr && (string)i.Operand == "/PC/") { i.Operand = "/Steam/Win64/"; n2++; }
+        if (i.OpCode == OpCodes.Ldstr && (string)i.Operand == "/PC/") { i.Operand = aocPath; n2++; }
       }
     }
     Console.WriteLine("2) AOC path strings patched: " + n2);

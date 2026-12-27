@@ -11,7 +11,7 @@
         "porter": [],
         "desc": "99VidasGame on Unity's 64-bit Android player (its own code on Unity's Mono, shipped with the port).",
         "desc_md": null,
-        "inst": "Requires the Windows build of 99VidasGame (Unity 2017.4.8f1): its folder, the archive it came in (.zip, .7z, .tar.gz): put it in ports/99vidas-pc/gamedata. The first launch builds the game on the handheld (a few minutes; Unity's Android player comes with the port, no Wi-Fi).",
+        "inst": "Requires the PC build of 99VidasGame from Steam (Unity 2017.4.8f1; the Windows build or the Linux build): its folder or the archive it came in (.zip, .7z, .tar.gz): put it in ports/99vidas-pc/gamedata. The first launch builds the game on the handheld (a few minutes; Unity's Android player comes with the port, no Wi-Fi).",
         "inst_md": null,
         "genres": [],
         "image": null,
