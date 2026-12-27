@@ -76,9 +76,11 @@ Notas para quem está no Linux:
 
 #### Atalho no Windows: instalador (para quem não tem experiência)
 
-A pasta [`windows/`](windows/) traz dois instaladores que fazem os passos 1 e 2 sozinhos, no
-próprio PC: o com janela, [`Instalar-99Vidas-R36S-Gui.bat`](windows/) (recomendado para quem não
-tem experiência), e o de texto, `Instalar-99Vidas-R36S.bat`.
+A instalação no Windows tem dois instaladores que fazem os passos 1 e 2 sozinhos, no próprio PC:
+o com janela (`Instalar-99Vidas-R36S-Gui.bat`, recomendado para quem não tem experiência) e o de
+texto (`Instalar-99Vidas-R36S.bat`). Os dois vêm no zip
+[`R36Vidas-Instalador-Windows.zip`](https://github.com/CloudP4bbs/R36Vidas/releases) da última
+release (os arquivos também estão na pasta [`windows/`](windows/) do repositório).
 
 1. Baixe o `99vidas-pc.zip` na última release
    ([Releases](https://github.com/CloudP4bbs/R36Vidas/releases)) e deixe na mesma pasta do `.bat`
